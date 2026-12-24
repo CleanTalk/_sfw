@@ -251,7 +251,8 @@ class Sfw extends \Cleantalk\Common\Firewall\FirewallModule
         $query = $this->db->getUpdateLogQuery($this->db__table__logs, $this->module_name, $status, $ip, $source);
 
         // ua_name is VARCHAR(1024); the value is already HTML-escaped, so truncate after escaping
-        $user_agent = (string) Server::get('HTTP_USER_AGENT');
+        $user_agent = Server::get('HTTP_USER_AGENT');
+        $user_agent = is_string($user_agent) ? $user_agent : '';
         $user_agent = function_exists('mb_substr')
             ? mb_substr($user_agent, 0, 1024, 'UTF-8')
             : substr($user_agent, 0, 1024);
